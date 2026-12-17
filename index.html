@@ -66,12 +66,15 @@
   </div>
 
   <script>
+    const YT_EMBED = ["https://", "https://youtube.com", "/embed/"].join("");
+    const WIKI_API = ["https://", "en.wikipedia.org", "/w/api.php"].join("");
+
     function show(id) {
       ['home', 'yt', 'game'].forEach(x => document.getElementById(x).style.display = x === id ? 'block' : 'none');
     }
 
     function setYT(id) {
-      document.getElementById('frame').src = 'https://youtube.com' + id;
+      document.getElementById('frame').src = YT_EMBED + id;
     }
     setYT('jfKfPfyJRdk');
 
@@ -93,7 +96,8 @@
       readBox.style.display = 'none';
       resBox.innerHTML = '<p style="color:#f5b041; margin-top:12px;">Searching...</p>';
       try {
-        let r = await fetch('https://wikipedia.org' + encodeURIComponent(q));
+        let url = WIKI_API + '?action=query&list=search&format=json&origin=*&srsearch=' + encodeURIComponent(q);
+        let r = await fetch(url);
         let d = await r.json();
         let list = d.query.search.slice(0, 5);
         resBox.innerHTML = list.length ? list.map(i =>
@@ -110,7 +114,8 @@
       readBox.style.display = 'block';
       readBox.innerHTML = 'Loading article inside Lion...';
       try {
-        let r = await fetch('https://wikipedia.org' + encodeURIComponent(t));
+        let url = WIKI_API + '?action=query&prop=extracts&explaintext=true&format=json&origin=*&titles=' + encodeURIComponent(t);
+        let r = await fetch(url);
         let d = await r.json();
         let p = d.query.pages;
         let txt = p[Object.keys(p)[0]].extract || 'No text available.';
