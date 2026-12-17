@@ -3,113 +3,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LION // Portal</title>
+  <title>LION</title>
   <style>
-    :root { --gold: #f5b041; --glow: rgba(245,176,65,0.35); --glass: rgba(22,22,26,0.82); --border: rgba(245,176,65,0.3); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: radial-gradient(ellipse at top, #2c1b07 0%, #09090b 70%); color: #fff; min-height: 100vh; text-align: center; }
-    .nav { width: 92%; max-width: 920px; margin: 16px auto 0; background: var(--glass); border: 1px solid var(--border); border-radius: 16px; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 25px rgba(0,0,0,0.6); position: sticky; top: 12px; z-index: 10; }
-    .logo { font-size: 1.4rem; font-weight: 900; letter-spacing: 5px; color: var(--gold); cursor: pointer; text-shadow: 0 0 12px var(--glow); }
-    .nav button { background: none; border: 1px solid transparent; color: #bbb; padding: 8px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.2s; }
-    .nav button.active, .nav button:hover { color: var(--gold); border-color: var(--border); background: rgba(245,176,65,0.15); }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 26px 16px 50px; }
-    .clock { font-size: 0.9rem; letter-spacing: 3px; color: #a1a1aa; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
-    h1 { font-size: clamp(3rem, 8vw, 4.5rem); font-weight: 900; letter-spacing: 12px; background: linear-gradient(180deg, #ffe082, #f5b041, #b9770e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 5px 20px var(--glow)); margin-bottom: 6px; }
-    .sub { color: #a1a1aa; margin-bottom: 24px; letter-spacing: 2px; font-size: 0.88rem; }
-    .row { display: flex; gap: 8px; justify-content: center; max-width: 640px; margin: 0 auto 16px; }
-    input { flex: 1; padding: 14px 18px; border-radius: 14px; border: 1px solid var(--border); background: rgba(16,16,20,0.92); color: #fff; font-size: 16px; outline: none; }
-    input:focus { border-color: var(--gold); box-shadow: 0 0 18px var(--glow); }
-    .gold { background: linear-gradient(135deg, #f8c471, #d68910); color: #09090b; border: none; padding: 13px 22px; border-radius: 14px; font-weight: 800; cursor: pointer; }
-    .dark { background: rgba(35,35,40,0.9); color: var(--gold); border: 1px solid var(--border); padding: 10px 15px; border-radius: 12px; font-weight: 700; cursor: pointer; margin: 3px; }
-    #res { max-width: 640px; margin: 0 auto 24px; text-align: left; }
-    .item { background: var(--glass); border: 1px solid var(--border); padding: 15px 18px; border-radius: 14px; margin-bottom: 10px; cursor: pointer; backdrop-filter: blur(10px); transition: 0.2s; }
-    .item:hover { border-color: var(--gold); transform: translateX(4px); }
-    .item h3 { color: var(--gold); font-size: 1.05rem; margin-bottom: 4px; }
-    .item p { color: #d4d4d8; font-size: 0.88rem; line-height: 1.4; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-    .card { background: var(--glass); border: 1px solid var(--border); border-radius: 20px; padding: 30px 20px; cursor: pointer; backdrop-filter: blur(12px); box-shadow: 0 10px 28px rgba(0,0,0,0.5); transition: 0.25s; }
-    .card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 12px 30px var(--glow); }
-    .panel { display: none; background: var(--glass); border: 1px solid var(--border); border-radius: 20px; padding: 24px; backdrop-filter: blur(14px); box-shadow: 0 15px 35px rgba(0,0,0,0.6); }
-    #rBody { text-align: left; color: #e4e4e7; line-height: 1.65; font-size: 1rem; margin-top: 14px; background: rgba(12,12,15,0.9); padding: 20px; border-radius: 14px; border: 1px solid var(--border); max-height: 460px; overflow-y: auto; }
-    iframe { width: 100%; height: 410px; border: 1px solid var(--border); border-radius: 14px; margin-top: 12px; background: #000; }
-    canvas { background: #070709; border: 2px solid var(--gold); border-radius: 12px; margin-top: 10px; box-shadow: 0 0 18px var(--glow); }
-    .dpad { display: grid; grid-template-columns: repeat(3, 62px); gap: 8px; justify-content: center; margin-top: 14px; }
-    .dpad button { background: #1e1e24; color: var(--gold); border: 1px solid var(--gold); border-radius: 12px; padding: 15px; font-size: 18px; cursor: pointer; user-select: none; }
-    .dpad button:active { background: var(--gold); color: #000; }
-    #tap { max-width: 380px; height: 210px; margin: 14px auto; border-radius: 16px; background: #27272a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.25rem; cursor: pointer; border: 2px solid var(--border); user-select: none; }
+    body { font-family: -apple-system, sans-serif; background: radial-gradient(circle at top, #2a1a08, #09090b 75%); color: #fff; text-align: center; min-height: 100vh; padding: 15px; }
+    .nav { max-width: 800px; margin: 0 auto 20px; background: #18181d; padding: 12px 18px; border-radius: 14px; border: 1px solid #f5b04144; display: flex; justify-content: space-between; align-items: center; }
+    .logo { color: #f5b041; font-weight: 900; letter-spacing: 4px; font-size: 1.3rem; cursor: pointer; }
+    button { background: #f5b041; color: #000; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 800; margin: 3px; cursor: pointer; font-size: 14px; }
+    .dark { background: #26262e; color: #f5b041; border: 1px solid #f5b04155; }
+    input { padding: 12px 15px; width: 65%; max-width: 420px; border-radius: 10px; border: 1px solid #f5b04155; background: #121216; color: #fff; font-size: 16px; }
+    .box { max-width: 800px; margin: 0 auto; background: #16161b; padding: 24px; border-radius: 16px; border: 1px solid #f5b04144; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+    h1 { color: #f5b041; letter-spacing: 10px; font-size: 3rem; margin-bottom: 6px; }
+    .sub { color: #999; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 20px; }
+    .item { background: #1f1f26; padding: 14px; border-radius: 10px; margin-top: 10px; text-align: left; cursor: pointer; border: 1px solid #f5b04133; }
+    .item:hover { border-color: #f5b041; }
+    #read { text-align: left; margin-top: 15px; line-height: 1.6; color: #e4e4e7; background: #111115; padding: 16px; border-radius: 10px; display: none; }
+    iframe { width: 100%; height: 400px; border: none; border-radius: 12px; margin-top: 14px; background: #000; }
+    canvas { background: #050507; border: 2px solid #f5b041; border-radius: 10px; margin-top: 12px; }
+    .dpad { display: grid; grid-template-columns: repeat(3, 56px); gap: 8px; justify-content: center; margin-top: 12px; }
+    .dpad button { padding: 14px; font-size: 18px; margin: 0; }
   </style>
 </head>
 <body>
   <div class="nav">
-    <div class="logo" onclick="tab('home')">🦁 LION</div>
+    <span class="logo" onclick="show('home')">🦁 LION</span>
     <div>
-      <button id="b-home" class="active" onclick="tab('home')">Home</button>
-      <button id="b-yt" onclick="tab('yt')">Theater</button>
-      <button id="b-game" onclick="tab('game')">Arcade</button>
+      <button onclick="show('home')">Home</button>
+      <button onclick="show('yt')">Theater</button>
+      <button onclick="show('game')">Arcade</button>
     </div>
   </div>
-  <div class="wrap">
-    <div id="p-home">
-      <div class="clock" id="clk">00:00:00</div>
-      <h1>LION</h1>
-      <div class="sub">IN-PAGE SEARCH • THEATER • ARCADE</div>
-      <div class="row">
-        <input id="q" placeholder="Search topics right inside Lion..." onkeydown="if(event.key==='Enter') search()">
-        <button class="gold" onclick="search()">Search</button>
-      </div>
-      <div id="res"></div>
-      <div class="grid">
-        <div class="card" onclick="tab('yt')"><div style="font-size:2.5rem;margin-bottom:10px;">🎬</div><h2 style="color:var(--gold);">Lion Theater</h2><p style="color:#a1a1aa;margin-top:6px;">Watch YouTube videos inside Lion</p></div>
-        <div class="card" onclick="tab('game')"><div style="font-size:2.5rem;margin-bottom:10px;">🕹️</div><h2 style="color:var(--gold);">Lion Arcade</h2><p style="color:#a1a1aa;margin-top:6px;">Play Gold Snake & Reflex Tap</p></div>
-      </div>
+
+  <div id="home" class="box">
+    <h1>LION</h1>
+    <div class="sub">IN-PAGE SEARCH • THEATER • ARCADE</div>
+    <input id="q" placeholder="Search topics inside Lion..." onkeydown="if(event.key==='Enter') goSearch()">
+    <button onclick="goSearch()">Search</button>
+    <div id="res"></div>
+    <div id="read"></div>
+  </div>
+
+  <div id="yt" class="box" style="display:none;">
+    <h2 style="color:#f5b041; margin-bottom:10px;">LION THEATER</h2>
+    <input id="ytIn" placeholder="Paste YouTube video or Shorts link...">
+    <button onclick="goYT()">Play</button><br>
+    <div style="margin-top:8px;">
+      <button class="dark" onclick="setYT('jfKfPfyJRdk')">🎵 Lofi Beats</button>
+      <button class="dark" onclick="setYT('LXb3EKWsInQ')">🌍 4K Nature</button>
     </div>
-    <div id="p-read" class="panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <h2 id="rTitle" style="color:var(--gold);">Article</h2>
-        <button class="dark" onclick="tab('home')">← Back to Search</button>
-      </div>
-      <div id="rBody">Loading inside Lion...</div>
-    </div>
-    <div id="p-yt" class="panel">
-      <h2 style="color:var(--gold);letter-spacing:2px;">LION THEATER</h2>
-      <div class="row" style="margin-top:12px;">
-        <input id="ytIn" placeholder="Paste any YouTube video or Shorts link...">
-        <button class="gold" onclick="playYT()">Play</button>
-        <button class="dark" onclick="tab('home')">← Home</button>
-      </div>
-      <div>
-        <button class="dark" onclick="vid('jfKfPfyJRdk')">🎵 Lofi Beats</button>
-        <button class="dark" onclick="vid('5qap5aO4i9A')">🌙 Chill Synth</button>
-        <button class="dark" onclick="vid('LXb3EKWsInQ')">🌍 4K Nature</button>
-      </div>
-      <iframe id="ytBox" allowfullscreen></iframe>
-    </div>
-    <div id="p-game" class="panel">
-      <h2 style="color:var(--gold);letter-spacing:2px;">LION ARCADE</h2>
-      <div style="margin:12px 0;">
-        <button class="gold" onclick="gTab('snake')">🐍 Gold Snake</button>
-        <button class="dark" onclick="gTab('tap')">⚡ Reflex Tap</button>
-        <button class="dark" onclick="tab('home')">← Home</button>
-      </div>
-      <div id="g-snake">
-        <p>Score: <b id="sc" style="color:var(--gold);">0</b></p>
-        <button class="gold" style="margin:8px 0;" onclick="runSnake()">▶ Start / Restart</button><br>
-        <canvas id="cv" width="300" height="300"></canvas>
-        <div class="dpad">
-          <div></div><button onclick="dir(0,-20)">▲</button><div></div>
-          <button onclick="dir(-20,0)">◀</button><button onclick="dir(0,20)">▼</button><button onclick="dir(20,0)">▶</button>
-        </div>
-      </div>
-      <div id="g-tap" style="display:none;">
-        <p style="color:#a1a1aa;">Tap when the box turns <b style="color:#2ecc71;">GREEN</b>!</p>
-        <div id="tap" onclick="tapHit()">Tap to Start</div>
-      </div>
+    <iframe id="frame" allowfullscreen></iframe>
+  </div>
+
+  <div id="game" class="box" style="display:none;">
+    <h2 style="color:#f5b041; margin-bottom:8px;">SNAKE ARCADE</h2>
+    <p style="margin-bottom:8px;">Score: <b id="sc" style="color:#f5b041;">0</b></p>
+    <button onclick="startSnake()">▶ Start / Restart</button><br>
+    <canvas id="cv" width="280" height="280"></canvas>
+    <div class="dpad">
+      <div></div><button class="dark" onclick="dir(0,-20)">▲</button><div></div>
+      <button class="dark" onclick="dir(-20,0)">◀</button><button class="dark" onclick="dir(0,20)">▼</button><button class="dark" onclick="dir(20,0)">▶</button>
     </div>
   </div>
+
   <script>
-    setInterval(()=>{document.getElementById('clk').textContent=new Date().toLocaleTimeString();},1000);
-    function tab(t){['home','read','yt','game'].forEach(x=>{document.getElementById('p-'+x).style.display=x===t?'block':'none';let b=document.getElementById('b-'+x);if(b)b.className=x===t?'active':'';});}
-    function gTab(g){document.getElementById('g-snake').style.display=g==='snake'?'block':'none';document.getElementById('g-tap').style.display=g==='tap'?'block':'none';}
-    const ytU=["https://www.","youtube.com","/embed/"].join("");
-    function vid(id){document.getElementById('ytBox').src=ytU+id;} vid('jfKfPfyJRdk');
-    function playYT(){let u=document.getElementById('ytIn').value.trim(),id='';if(u.includes('v='))id=u.split('v=')[1].split('&')[0];else if(u.includes('youtu.be/'))id=u.split('youtu.be/')[1].split('?')[0];else if(u.includes('/shorts/'))id=u.split('/shorts/')[1].split('?')[0];else if(u.length===11)id=u;if(id)vid(id);}
+    function show(id) {
+      ['home', 'yt', 'game'].forEach(x => document.getElementById(x).style.display = x === id ? 'block' : 'none');
+    }
+
+    function setYT(id) {
+      document.getElementById('frame').src = 'https://youtube.com' + id;
+    }
+    setYT('jfKfPfyJRdk');
+
+    function goYT() {
+      let u = document.getElementById('ytIn').value.trim();
+      let id = '';
+      if (u.includes('v=')) id = u.split('v=')[1].split('&')[0];
+      else if (u.includes('youtu.be/')) id = u.split('youtu.be/')[1].split('?')[0];
+      else if (u.includes('/shorts/')) id = u.split('/shorts/')[1].split('?')[0];
+      else if (u.length === 11) id = u;
+      if (id) setYT(id);
+    }
+
+    async function goSearch() {
+      let q = document.getElementById('q').value.trim();
+      if (!q) return;
+      let readBox = document.getElementById('read');
+      let resBox = document.getElementById('res');
+      readBox.style.display = 'none';
+      resBox.innerHTML = '<p style="color:#f5b041; margin-top:12px;">Searching...</p>';
+      try {
+        let r = await fetch('https://wikipedia.org' + encodeURIComponent(q));
+        let d = await r.json();
+        let list = d.query.search.slice(0, 5);
+        resBox.innerHTML = list.length ? list.map(i =>
+          `<div class="item" onclick="loadArt('${i.title.replace(/'/g, "\\'")}')"><b style="color:#f5b041;">${i.title}</b><p style="color:#ccc; font-size:0.9rem; margin-top:4px;">${i.snippet}...</p></div>`
+        ).join('') : '<p style="margin-top:12px; color:#aaa;">No results found.</p>';
+      } catch (e) {
+        resBox.innerHTML = '<p style="margin-top:12px; color:#ef4444;">Search failed. Try again.</p>';
+      }
+    }
+
+    async function loadArt(t) {
+      let readBox = document.getElementById('read');
+      document.getElementById('res').innerHTML = '';
+      readBox.style.display = 'block';
+      readBox.innerHTML = 'Loading article inside Lion...';
+      try {
+        let r = await fetch('https://wikipedia.org' + encodeURIComponent(t));
+        let d = await r.json();
+        let p = d.query.pages;
+        let txt = p[Object.keys(p)[0]].extract || 'No text available.';
+        readBox.innerHTML = '<h3 style="color:#f5b041; margin-bottom:8px;">' + t + '</h3><p>' + txt.slice(0, 1800).replace(/\n/g, '<br><br>') + '</p>';
+      } catch (e) {
+        readBox.innerHTML = 'Could not load article.';
+      }
+    }
+
+    let cv = document.getElementById('cv'), cx = cv.getContext('2d'), lp, dx = 20, dy = 0;
+    function dir(x, y) { if (x && !dx) { dx = x; dy = 0; } if (y && !dy) { dx = 0; dy = y; } }
+    function startSnake() {
+      clearInterval(lp);
+      let sn = [{x: 140, y: 140}], fd = {x: 60, y: 60}, sc = 0;
+      document.getElementById('sc').textContent = 0;
+      dx = 20; dy = 0;
+      lp = setInterval(() => {
+        let h = {x: sn[0].x + dx, y: sn[0].y + dy};
+        if (h.x < 0 || h.x >= 280 || h.y < 0 || h.y >= 280 || sn.some(s => s.x === h.x && s.y === h.y)) { clearInterval(lp); return; }
+        sn.unshift(h);
+        if (h.x === fd.x && h.y === fd.y) {
+          sc += 10;
+          document.getElementById('sc').textContent = sc;
+          fd = {x: Math.floor(Math.random()*14)*20, y: Math.floor(Math.random()*14)*20};
+        } else sn.pop();
+        cx.fillStyle = '#050507'; cx.fillRect(0, 0, 280, 280);
+        cx.fillStyle = '#e74c3c'; cx.fillRect(fd.x, fd.y, 18, 18);
+        cx.fillStyle = '#f5b041'; sn.forEach(s => cx.fillRect(s.x, s.y, 18, 18));
+      }, 140);
+    }
+  </script>
+</body>
+</html>
