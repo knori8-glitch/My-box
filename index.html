@@ -6,22 +6,23 @@
   <title>LION</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, sans-serif; background: radial-gradient(circle at top, #2a1a08, #09090b 75%); color: #fff; text-align: center; min-height: 100vh; padding: 15px; }
-    .nav { max-width: 800px; margin: 0 auto 20px; background: #18181d; padding: 12px 18px; border-radius: 14px; border: 1px solid #f5b04144; display: flex; justify-content: space-between; align-items: center; }
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: radial-gradient(circle at top, #2a1a08, #09090b 75%); color: #fff; text-align: center; min-height: 100vh; padding: 15px; }
+    .nav { max-width: 820px; margin: 0 auto 20px; background: #18181d; padding: 12px 18px; border-radius: 14px; border: 1px solid #f5b04144; display: flex; justify-content: space-between; align-items: center; }
     .logo { color: #f5b041; font-weight: 900; letter-spacing: 4px; font-size: 1.3rem; cursor: pointer; }
-    button { background: #f5b041; color: #000; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 800; margin: 3px; cursor: pointer; font-size: 14px; }
+    button { background: #f5b041; color: #000; border: none; padding: 11px 18px; border-radius: 20px; font-weight: 800; margin: 3px; cursor: pointer; font-size: 14px; }
     .dark { background: #26262e; color: #f5b041; border: 1px solid #f5b04155; }
-    input { padding: 12px 15px; width: 65%; max-width: 420px; border-radius: 10px; border: 1px solid #f5b04155; background: #121216; color: #fff; font-size: 16px; }
-    .box { max-width: 800px; margin: 0 auto; background: #16161b; padding: 24px; border-radius: 16px; border: 1px solid #f5b04144; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
-    h1 { color: #f5b041; letter-spacing: 10px; font-size: 3rem; margin-bottom: 6px; }
-    .sub { color: #999; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 20px; }
-    .item { background: #1f1f26; padding: 14px; border-radius: 10px; margin-top: 10px; text-align: left; cursor: pointer; border: 1px solid #f5b04133; }
+    .search-pill { display: flex; align-items: center; max-width: 560px; margin: 0 auto 18px; background: #141418; border: 1px solid #f5b04166; border-radius: 28px; padding: 6px 8px 6px 18px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+    .search-pill input { flex: 1; background: transparent; border: none; color: #fff; font-size: 16px; outline: none; }
+    .box { max-width: 820px; margin: 0 auto; background: #16161b; padding: 26px 20px; border-radius: 18px; border: 1px solid #f5b04144; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+    h1 { color: #f5b041; letter-spacing: 10px; font-size: 3.2rem; margin-bottom: 6px; }
+    .sub { color: #999; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 22px; }
+    .item { background: #1f1f26; padding: 14px; border-radius: 12px; margin-top: 10px; text-align: left; cursor: pointer; border: 1px solid #f5b04133; max-width: 560px; margin-left: auto; margin-right: auto; }
     .item:hover { border-color: #f5b041; }
-    #read { text-align: left; margin-top: 15px; line-height: 1.6; color: #e4e4e7; background: #111115; padding: 16px; border-radius: 10px; display: none; }
-    iframe { width: 100%; height: 400px; border: none; border-radius: 12px; margin-top: 14px; background: #000; }
+    #read { text-align: left; margin-top: 15px; line-height: 1.6; color: #e4e4e7; background: #111115; padding: 16px; border-radius: 12px; display: none; max-width: 640px; margin-left: auto; margin-right: auto; }
+    iframe { width: 100%; height: 410px; border: none; border-radius: 12px; margin-top: 14px; background: #000; }
     canvas { background: #050507; border: 2px solid #f5b041; border-radius: 10px; margin-top: 12px; }
     .dpad { display: grid; grid-template-columns: repeat(3, 56px); gap: 8px; justify-content: center; margin-top: 12px; }
-    .dpad button { padding: 14px; font-size: 18px; margin: 0; }
+    .dpad button { padding: 14px; font-size: 18px; margin: 0; border-radius: 10px; }
   </style>
 </head>
 <body>
@@ -36,20 +37,29 @@
 
   <div id="home" class="box">
     <h1>LION</h1>
-    <div class="sub">IN-PAGE SEARCH • THEATER • ARCADE</div>
-    <input id="q" placeholder="Search topics inside Lion..." onkeydown="if(event.key==='Enter') goSearch()">
-    <button onclick="goSearch()">Search</button>
+    <div class="sub">TYPE "YT" TO LAUNCH THEATER OR SEARCH ANY TOPIC</div>
+    <div class="search-pill">
+      <input id="q" placeholder="Search or type yt..." onkeydown="if(event.key==='Enter') goSearch()">
+      <button onclick="goSearch()">Search</button>
+    </div>
+    <div>
+      <button class="dark" onclick="show('yt')">🎬 Open YouTube Theater</button>
+      <button class="dark" onclick="show('game')">🕹️ Open Snake Arcade</button>
+    </div>
     <div id="res"></div>
     <div id="read"></div>
   </div>
 
   <div id="yt" class="box" style="display:none;">
-    <h2 style="color:#f5b041; margin-bottom:10px;">LION THEATER</h2>
-    <input id="ytIn" placeholder="Paste YouTube video or Shorts link...">
-    <button onclick="goYT()">Play</button><br>
-    <div style="margin-top:8px;">
+    <h2 style="color:#f5b041; margin-bottom:12px;">LION THEATER</h2>
+    <div class="search-pill">
+      <input id="ytIn" placeholder="Paste any YouTube video or Shorts link...">
+      <button onclick="goYT()">Play</button>
+    </div>
+    <div style="margin-bottom:8px;">
       <button class="dark" onclick="setYT('jfKfPfyJRdk')">🎵 Lofi Beats</button>
       <button class="dark" onclick="setYT('LXb3EKWsInQ')">🌍 4K Nature</button>
+      <button class="dark" onclick="show('home')">← Home</button>
     </div>
     <iframe id="frame" allowfullscreen></iframe>
   </div>
@@ -57,7 +67,8 @@
   <div id="game" class="box" style="display:none;">
     <h2 style="color:#f5b041; margin-bottom:8px;">SNAKE ARCADE</h2>
     <p style="margin-bottom:8px;">Score: <b id="sc" style="color:#f5b041;">0</b></p>
-    <button onclick="startSnake()">▶ Start / Restart</button><br>
+    <button onclick="startSnake()">▶ Start / Restart</button>
+    <button class="dark" onclick="show('home')">← Home</button><br>
     <canvas id="cv" width="280" height="280"></canvas>
     <div class="dpad">
       <div></div><button class="dark" onclick="dir(0,-20)">▲</button><div></div>
@@ -66,8 +77,8 @@
   </div>
 
   <script>
-    const YT_EMBED = ["https://", "https://youtube.com", "/embed/"].join("");
-    const WIKI_API = ["https://", "en.wikipedia.org", "/w/api.php"].join("");
+    const YT_EMBED = "https://youtube.com";
+    const WIKI_API = "https://wikipedia.org";
 
     function show(id) {
       ['home', 'yt', 'game'].forEach(x => document.getElementById(x).style.display = x === id ? 'block' : 'none');
@@ -91,6 +102,10 @@
     async function goSearch() {
       let q = document.getElementById('q').value.trim();
       if (!q) return;
+      if (q.toLowerCase() === 'yt' || q.toLowerCase() === 'youtube') {
+        show('yt');
+        return;
+      }
       let readBox = document.getElementById('read');
       let resBox = document.getElementById('res');
       readBox.style.display = 'none';
@@ -112,7 +127,7 @@
       let readBox = document.getElementById('read');
       document.getElementById('res').innerHTML = '';
       readBox.style.display = 'block';
-      readBox.innerHTML = 'Loading article inside Lion...';
+      readBox.innerHTML = 'Loading inside Lion...';
       try {
         let url = WIKI_API + '?action=query&prop=extracts&explaintext=true&format=json&origin=*&titles=' + encodeURIComponent(t);
         let r = await fetch(url);
