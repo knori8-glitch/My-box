@@ -15,7 +15,6 @@
       flex-direction: column;
       align-items: center;
     }
-    /* Top Navigation Bar */
     .topbar {
       width: 100%;
       background: rgba(15, 15, 15, 0.9);
@@ -42,7 +41,6 @@
       color: #f5b041;
       border-color: rgba(245, 176, 65, 0.4);
     }
-    /* Main Container */
     .container { width: 100%; max-width: 900px; padding: 30px 20px; text-align: center; }
     .hero-title {
       font-size: 3.5rem;
@@ -53,7 +51,6 @@
       margin-top: 20px;
     }
     .subtitle { color: #aaa; margin-bottom: 35px; font-size: 1.1rem; }
-    /* Portal Grid Cards */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -67,15 +64,12 @@
       padding: 30px 20px;
       cursor: pointer;
       transition: transform 0.2s, border-color 0.2s;
-      text-decoration: none;
       color: white;
-      display: block;
     }
     .card:hover { transform: translateY(-5px); border-color: #f5b041; }
     .card-icon { font-size: 2.5rem; margin-bottom: 12px; }
     .card-title { font-size: 1.3rem; font-weight: bold; color: #f5b041; margin-bottom: 6px; }
     .card-desc { font-size: 0.9rem; color: #bbb; }
-    /* App / Game Views */
     .panel {
       display: none;
       background: rgba(22, 22, 22, 0.92);
@@ -83,16 +77,34 @@
       border-radius: 16px;
       padding: 25px;
     }
+    .yt-bar { display: flex; gap: 10px; justify-content: center; margin: 15px 0; flex-wrap: wrap; }
+    .yt-bar input {
+      padding: 12px;
+      width: 65%;
+      min-width: 220px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #141414;
+      color: white;
+      font-size: 16px;
+    }
     .action-btn {
       background: #f5b041;
       color: #121212;
       border: none;
-      padding: 12px 24px;
+      padding: 12px 22px;
       border-radius: 8px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       cursor: pointer;
-      margin: 10px 5px;
+    }
+    iframe {
+      width: 100%;
+      height: 430px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 10px;
+      background: black;
     }
     canvas { background: #0a0a0a; border: 2px solid #f5b041; border-radius: 8px; margin-top: 10px; max-width: 100%; }
     .dpad { display: grid; grid-template-columns: repeat(3, 60px); gap: 8px; justify-content: center; margin-top: 15px; }
@@ -105,8 +117,8 @@
     <div class="logo" onclick="openPage('home')">LION</div>
     <div class="nav-btns">
       <button id="btn-home" class="active" onclick="openPage('home')">Home</button>
+      <button id="btn-yt" onclick="openPage('yt')">YouTube</button>
       <button id="btn-games" onclick="openPage('games')">Games</button>
-      <button onclick="window.open('https://youtube.com', '_blank')">YouTube ↗</button>
     </div>
   </div>
 
@@ -116,24 +128,35 @@
       <div class="hero-title">LION</div>
       <p class="subtitle">Your personal media & arcade hub</p>
       <div class="grid">
-        <a class="card" href="https://youtube.com" target="_blank">
+        <div class="card" onclick="openPage('yt')">
           <div class="card-icon">▶️</div>
           <div class="card-title">YouTube</div>
-          <div class="card-desc">Launch YouTube directly</div>
-        </a>
+          <div class="card-desc">Watch videos right inside Lion</div>
+        </div>
         <div class="card" onclick="openPage('games')">
           <div class="card-icon">🐍</div>
           <div class="card-title">Arcade Games</div>
-          <div class="card-desc">Play Snake & Reaction Tap</div>
+          <div class="card-desc">Play Snake with touch controls</div>
         </div>
       </div>
+    </div>
+
+    <!-- YOUTUBE PAGE -->
+    <div id="page-yt" class="panel">
+      <h2 style="color:#f5b041;">Lion Theater</h2>
+      <div class="yt-bar">
+        <input type="text" id="ytLink" placeholder="Paste any YouTube video or Shorts link...">
+        <button class="action-btn" onclick="loadYT()">Load Video</button>
+        <button class="action-btn" style="background:#333; color:white;" onclick="openPage('home')">← Home</button>
+      </div>
+      <iframe id="ytFrame" src="https://youtube-nocookie.com" allowfullscreen></iframe>
     </div>
 
     <!-- GAMES PAGE -->
     <div id="page-games" class="panel">
       <h2 style="color:#f5b041; margin-bottom:10px;">Snake Arcade</h2>
       <button class="action-btn" onclick="startSnake()">Start / Restart</button>
-      <button class="action-btn" style="background:#333; color:white;" onclick="openPage('home')">← Back Home</button><br>
+      <button class="action-btn" style="background:#333; color:white;" onclick="openPage('home')">← Home</button><br>
       <canvas id="board" width="340" height="340"></canvas>
       <div class="dpad">
         <div></div><button onclick="setDir(0, -20)">▲</button><div></div>
@@ -144,10 +167,20 @@
 
   <script>
     function openPage(name) {
-      document.getElementById('page-home').style.display = name === 'home' ? 'block' : 'none';
-      document.getElementById('page-games').style.display = name === 'games' ? 'block' : 'none';
-      document.getElementById('btn-home').className = name === 'home' ? 'active' : '';
-      document.getElementById('btn-games').className = name === 'games' ? 'active' : '';
+      ['home', 'yt', 'games'].forEach(p => {
+        document.getElementById('page-' + p).style.display = p === name ? 'block' : 'none';
+        document.getElementById('btn-' + p).className = p === name ? 'active' : '';
+      });
+    }
+
+    function loadYT() {
+      let url = document.getElementById('ytLink').value.trim();
+      let id = '';
+      if (url.includes('v=')) id = url.split('v=')[1].split('&')[0];
+      else if (url.includes('youtu.be/')) id = url.split('youtu.be/')[1].split('?')[0];
+      else if (url.includes('/shorts/')) id = url.split('/shorts/')[1].split('?')[0];
+      else if (url.length === 11) id = url;
+      if (id) document.getElementById('ytFrame').src = "https://youtube-nocookie.com" + id;
     }
 
     let canvas = document.getElementById('board'), ctx = canvas.getContext('2d'), loop, dx = 20, dy = 0;
