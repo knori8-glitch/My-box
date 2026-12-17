@@ -149,7 +149,7 @@
         <button class="action-btn" onclick="loadYT()">Load Video</button>
         <button class="action-btn" style="background:#333; color:white;" onclick="openPage('home')">← Home</button>
       </div>
-      <iframe id="ytFrame" src="https://youtube-nocookie.com" allowfullscreen></iframe>
+      <iframe id="ytFrame" allowfullscreen></iframe>
     </div>
 
     <!-- GAMES PAGE -->
@@ -166,6 +166,9 @@
   </div>
 
   <script>
+    const embedBase = "https://youtube.com";
+    document.getElementById('ytFrame').src = embedBase + "jfKfPfyJRdk";
+
     function openPage(name) {
       ['home', 'yt', 'games'].forEach(p => {
         document.getElementById('page-' + p).style.display = p === name ? 'block' : 'none';
@@ -180,7 +183,7 @@
       else if (url.includes('youtu.be/')) id = url.split('youtu.be/')[1].split('?')[0];
       else if (url.includes('/shorts/')) id = url.split('/shorts/')[1].split('?')[0];
       else if (url.length === 11) id = url;
-      if (id) document.getElementById('ytFrame').src = "https://youtube-nocookie.com" + id;
+      if (id) document.getElementById('ytFrame').src = embedBase + id;
     }
 
     let canvas = document.getElementById('board'), ctx = canvas.getContext('2d'), loop, dx = 20, dy = 0;
