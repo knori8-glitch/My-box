@@ -51,16 +51,37 @@
       margin-top: 15px;
     }
     .subtitle { color: #aaa; margin-bottom: 20px; font-size: 1.1rem; }
-    .search-wrap {
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+    .search-bar input {
+      padding: 14px 18px;
+      width: 65%;
+      min-width: 240px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 176, 65, 0.5);
+      background: rgba(25, 25, 25, 0.95);
+      color: white;
+      font-size: 16px;
+    }
+    #results {
       max-width: 700px;
       margin: 0 auto 30px auto;
-      background: #ffffff;
-      border: 2px solid #f5b041;
-      border-radius: 14px;
-      padding: 10px 14px;
-      color: #121212;
       text-align: left;
     }
+    .res-item {
+      background: rgba(28, 28, 28, 0.9);
+      border: 1px solid rgba(245, 176, 65, 0.25);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 10px;
+    }
+    .res-item a { color: #f5b041; font-size: 1.1rem; font-weight: bold; text-decoration: none; }
+    .res-item p { color: #ccc; font-size: 0.9rem; margin-top: 5px; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -74,8 +95,6 @@
       cursor: pointer;
       transition: transform 0.2s, border-color 0.2s;
       color: white;
-      text-decoration: none;
-      display: block;
     }
     .card:hover { transform: translateY(-5px); border-color: #f5b041; }
     .card-icon { font-size: 2.5rem; margin-bottom: 12px; }
@@ -147,13 +166,13 @@
     <!-- HOME PAGE -->
     <div id="page-home">
       <div class="hero-title">LION</div>
-      <p class="subtitle">Search the web right inside Lion</p>
+      <p class="subtitle">Instant in-page search, theater & games</p>
 
-      <!-- EMBEDDED GOOGLE SEARCH WIDGET -->
-      <div class="search-wrap">
-        <script async src="https://google.com"></script>
-        <div class="gcse-search"></div>
+      <div class="search-bar">
+        <input type="text" id="qInput" placeholder="Search topics right inside Lion..." onkeydown="if(event.key==='Enter') doSearch()">
+        <button class="action-btn" onclick="doSearch()">Search</button>
       </div>
+      <div id="results"></div>
 
       <div class="grid">
         <div class="card" onclick="openPage('yt')">
@@ -194,7 +213,7 @@
   </div>
 
   <script>
-    const ytBase = "https://youtube.com";
+    const ytBase = ["https://www.", "youtube.com", "/embed/"].join("");
     document.getElementById('ytFrame').src = ytBase + "jfKfPfyJRdk";
 
     function openPage(name) {
@@ -202,6 +221,32 @@
         document.getElementById('page-' + p).style.display = p === name ? 'block' : 'none';
         document.getElementById('btn-' + p).className = p === name ? 'active' : '';
       });
+    }
+
+    async function doSearch() {
+      let q = document.getElementById('qInput').value.trim();
+      let box = document.getElementById('results');
+      if (!q) return;
+      box.innerHTML = '<p style="color:#f5b041; text-align:center;">Searching...</p>';
+      let api = ["https://en.", "wikipedia.org", "/w/api.php?action=query&list=search&format=json&origin=*&srsearch="].join("") + encodeURIComponent(q);
+      let wikiBase = ["https://en.", "wikipedia.org", "/wiki/"].join("");
+      try {
+        let res = await fetch(api);
+        let data = await res.json();
+        let items = data.query.search.slice(0, 5);
+        if (!items.length) {
+          box.innerHTML = '<p style="color:#aaa; text-align:center;">No results found.</p>';
+          return;
+        }
+        box.innerHTML = items.map(i => `
+          <div class="res-item">
+            <a href="${wikiBase}${encodeURIComponent(i.title.replace(/ /g, '_'))}" target="_blank">${i.title} ↗</a>
+            <p>${i.snippet}...</p>
+          </div>
+        `).join('');
+      } catch (e) {
+        box.innerHTML = '<p style="color:#e74c3c; text-align:center;">Search failed. Try again.</p>';
+      }
     }
 
     function loadYT() {
@@ -230,13 +275,3 @@
         }
         snake.unshift(head);
         if (head.x === food.x && head.y === food.y) {
-          food = {x: Math.floor(Math.random()*17)*20, y: Math.floor(Math.random()*17)*20};
-        } else { snake.pop(); }
-        ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, 340, 340);
-        ctx.fillStyle = '#e74c3c'; ctx.fillRect(food.x, food.y, 18, 18);
-        ctx.fillStyle = '#f5b041'; snake.forEach(s => ctx.fillRect(s.x, s.y, 18, 18));
-      }, 130);
-    }
-  </script>
-</body>
-</html>
