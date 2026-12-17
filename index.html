@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Media & Game Hub</title>
+  <style>
+    body { font-family: sans-serif; background: #121212; color: white; text-align: center; margin: 0; padding: 20px; }
+    .nav { margin-bottom: 20px; }
+    button { background: #2c2c2c; color: white; border: 1px solid #444; padding: 10px 20px; margin: 5px; cursor: pointer; border-radius: 6px; font-size: 16px; }
+    button:hover { background: #444; }
+    .box { max-width: 800px; margin: 0 auto; background: #1e1e1e; padding: 20px; border-radius: 10px; }
+    input { padding: 10px; width: 60%; border-radius: 6px; border: none; font-size: 16px; }
+    iframe { width: 100%; height: 420px; border: none; border-radius: 8px; margin-top: 15px; background: black; }
+    canvas { background: #000; border: 2px solid #444; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <h1>My Hub</h1>
+  <div class="nav">
+    <button onclick="showTab('yt')">YouTube Player</button>
+    <button onclick="showTab('game')">Snake Game</button>
+  </div>
+
+  <!-- YOUTUBE SECTION -->
+  <div id="yt" class="box">
+    <h3>YouTube Video Player</h3>
+    <p>Paste any YouTube link below and click Play:</p>
+    <input type="text" id="ytLink" placeholder="https://youtube.com...">
+    <button onclick="loadYT()">Play</button>
+    <iframe id="ytFrame" src="https://youtube-nocookie.com" allowfullscreen></iframe>
+  </div>
+
+  <!-- GAME SECTION -->
+  <div id="game" class="box" style="display:none;">
+    <h3>Snake (Use Arrow Keys)</h3>
+    <button onclick="startGame()">Start / Restart Game</button><br>
+    <canvas id="board" width="400" height="400"></canvas>
+  </div>
+
+  <script>
+    function showTab(tab) {
+      document.getElementById('yt').style.display = tab === 'yt' ? 'block' : 'none';
+      document.getElementById('game').style.display = tab === 'game' ? 'block' : 'none';
+    }
+
+    function loadYT() {
+      let url = document.getElementById('ytLink').value;
+      let id = url.split('v=')[1]?.split('&')[0] || url.split('youtu.be/')[1]?.split('?')[0];
+      if (id) document.getElementById('ytFrame').src = "https://youtube-nocookie.com" + id;
+    }
+
+    let canvas = document.getElementById('board'), ctx = canvas.getContext('2d'), loop;
+    function startGame() {
+      clearInterval(loop);
+      let snake = [{x: 200, y: 200}], dx = 20, dy = 0, food = {x: 100, y: 100};
+      document.onkeydown = e => {
+        if (e.key === 'ArrowUp' && dy === 0) { dx = 0; dy = -20; }
+        if (e.key === 'ArrowDown' && dy === 0) { dx = 0; dy = 20; }
+        if (e.key === 'ArrowLeft' && dx === 0) { dx = -20; dy = 0; }
+        if (e.key === 'ArrowRight' && dx === 0) { dx = 20; dy = 0; }
+      };
+      loop = setInterval(() => {
+        let head = {x: snake[0].x + dx, y: snake[0].y + dy};
+        if (head.x < 0 || head.x >= 400 || head.y < 0 || head.y >= 400 || snake.some(s => s.x === head.x && s.y === head.y)) {
+          clearInterval(loop); return;
+        }
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          food = {x: Math.floor(Math.random()*20)*20, y: Math.floor(Math.random()*20)*20};
+        } else { snake.pop(); }
+        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 400, 400);
+        ctx.fillStyle = '#e74c3c'; ctx.fillRect(food.x, food.y, 18, 18);
+        ctx.fillStyle = '#2ecc71'; snake.forEach(s => ctx.fillRect(s.x, s.y, 18, 18));
+      }, 120);
+    }
+  </script>
+</body>
+</html>
