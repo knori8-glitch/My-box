@@ -2,21 +2,89 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>My Media & Game Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lion</title>
   <style>
-    body { font-family: sans-serif; background: #121212; color: white; text-align: center; margin: 0; padding: 20px; }
-    .nav { margin-bottom: 20px; }
-    button { background: #2c2c2c; color: white; border: 1px solid #444; padding: 10px 20px; margin: 5px; cursor: pointer; border-radius: 6px; font-size: 16px; }
-    button:hover { background: #444; }
-    .box { max-width: 800px; margin: 0 auto; background: #1e1e1e; padding: 20px; border-radius: 10px; }
-    input { padding: 10px; width: 60%; border-radius: 6px; border: none; font-size: 16px; }
-    iframe { width: 100%; height: 420px; border: none; border-radius: 8px; margin-top: 15px; background: black; }
-    canvas { background: #000; border: 2px solid #444; margin-top: 10px; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.85)),
+                  url('https://unsplash.com') no-repeat center center fixed;
+      background-size: cover;
+      color: #ffffff;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    h1 {
+      font-size: 3rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: #f5b041;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.9);
+      margin-bottom: 10px;
+    }
+    .nav { margin-bottom: 25px; }
+    button {
+      background: rgba(30, 30, 30, 0.85);
+      color: #f5b041;
+      border: 1px solid #f5b041;
+      padding: 12px 24px;
+      margin: 5px;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      backdrop-filter: blur(5px);
+    }
+    button:hover, button:active { background: #f5b041; color: #121212; }
+    .box {
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(18, 18, 18, 0.82);
+      padding: 25px;
+      border-radius: 14px;
+      border: 1px solid rgba(245, 176, 65, 0.3);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+    }
+    input {
+      padding: 12px;
+      width: 60%;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #222;
+      color: white;
+      font-size: 16px;
+    }
+    iframe {
+      width: 100%;
+      height: 420px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 15px;
+      background: black;
+    }
+    canvas {
+      background: #0a0a0a;
+      border: 2px solid #f5b041;
+      border-radius: 8px;
+      margin-top: 10px;
+      max-width: 100%;
+    }
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 8px;
+      justify-content: center;
+      margin-top: 15px;
+    }
+    .dpad button { padding: 15px; font-size: 20px; margin: 0; }
   </style>
 </head>
 <body>
 
-  <h1>My Hub</h1>
+  <h1>LION</h1>
   <div class="nav">
     <button onclick="showTab('yt')">YouTube Player</button>
     <button onclick="showTab('game')">Snake Game</button>
@@ -25,7 +93,7 @@
   <!-- YOUTUBE SECTION -->
   <div id="yt" class="box">
     <h3>YouTube Video Player</h3>
-    <p>Paste any YouTube link below and click Play:</p>
+    <p>Paste any YouTube link below and tap Play:</p>
     <input type="text" id="ytLink" placeholder="https://youtube.com...">
     <button onclick="loadYT()">Play</button>
     <iframe id="ytFrame" src="https://youtube-nocookie.com" allowfullscreen></iframe>
@@ -33,9 +101,13 @@
 
   <!-- GAME SECTION -->
   <div id="game" class="box" style="display:none;">
-    <h3>Snake (Use Arrow Keys)</h3>
+    <h3>Snake</h3>
     <button onclick="startGame()">Start / Restart Game</button><br>
-    <canvas id="board" width="400" height="400"></canvas>
+    <canvas id="board" width="360" height="360"></canvas>
+    <div class="dpad">
+      <div></div><button onclick="setDir(0, -20)">▲</button><div></div>
+      <button onclick="setDir(-20, 0)">◀</button><button onclick="setDir(0, 20)">▼</button><button onclick="setDir(20, 0)">▶</button>
+    </div>
   </div>
 
   <script>
@@ -50,29 +122,35 @@
       if (id) document.getElementById('ytFrame').src = "https://youtube-nocookie.com" + id;
     }
 
-    let canvas = document.getElementById('board'), ctx = canvas.getContext('2d'), loop;
+    let canvas = document.getElementById('board'), ctx = canvas.getContext('2d'), loop, dx = 20, dy = 0;
+    function setDir(nx, ny) {
+      if (nx !== 0 && dx === 0) { dx = nx; dy = 0; }
+      if (ny !== 0 && dy === 0) { dx = 0; dy = ny; }
+    }
+    document.onkeydown = e => {
+      if (e.key === 'ArrowUp') setDir(0, -20);
+      if (e.key === 'ArrowDown') setDir(0, 20);
+      if (e.key === 'ArrowLeft') setDir(-20, 0);
+      if (e.key === 'ArrowRight') setDir(20, 0);
+    };
+
     function startGame() {
       clearInterval(loop);
-      let snake = [{x: 200, y: 200}], dx = 20, dy = 0, food = {x: 100, y: 100};
-      document.onkeydown = e => {
-        if (e.key === 'ArrowUp' && dy === 0) { dx = 0; dy = -20; }
-        if (e.key === 'ArrowDown' && dy === 0) { dx = 0; dy = 20; }
-        if (e.key === 'ArrowLeft' && dx === 0) { dx = -20; dy = 0; }
-        if (e.key === 'ArrowRight' && dx === 0) { dx = 20; dy = 0; }
-      };
+      let snake = [{x: 180, y: 180}], food = {x: 100, y: 100};
+      dx = 20; dy = 0;
       loop = setInterval(() => {
         let head = {x: snake[0].x + dx, y: snake[0].y + dy};
-        if (head.x < 0 || head.x >= 400 || head.y < 0 || head.y >= 400 || snake.some(s => s.x === head.x && s.y === head.y)) {
+        if (head.x < 0 || head.x >= 360 || head.y < 0 || head.y >= 360 || snake.some(s => s.x === head.x && s.y === head.y)) {
           clearInterval(loop); return;
         }
         snake.unshift(head);
         if (head.x === food.x && head.y === food.y) {
-          food = {x: Math.floor(Math.random()*20)*20, y: Math.floor(Math.random()*20)*20};
+          food = {x: Math.floor(Math.random()*18)*20, y: Math.floor(Math.random()*18)*20};
         } else { snake.pop(); }
-        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 400, 400);
+        ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, 360, 360);
         ctx.fillStyle = '#e74c3c'; ctx.fillRect(food.x, food.y, 18, 18);
-        ctx.fillStyle = '#2ecc71'; snake.forEach(s => ctx.fillRect(s.x, s.y, 18, 18));
-      }, 120);
+        ctx.fillStyle = '#f5b041'; snake.forEach(s => ctx.fillRect(s.x, s.y, 18, 18));
+      }, 130);
     }
   </script>
 </body>
